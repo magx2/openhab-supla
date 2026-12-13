@@ -144,6 +144,9 @@ the need for internet connectivity. Choose the approach that best aligns with yo
 
 ## Installation
 
+Supla binding 4.5.3 targets openHAB 5.1, 5.2, and 5.3 on Java 21. The same JAR works with existing cloud and native
+server configurations.
+
 There are three ways to install the OpenHAB plugin for Supla:
 
 1. **From Marketplace (Recommended):**

@@ -46,6 +46,11 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>2.0.0</version>
+        </dependency>
+        <dependency>
             <groupId>com.squareup.okhttp</groupId>
             <artifactId>logging-interceptor</artifactId>
             <version>2.7.5</version>
@@ -342,7 +347,7 @@ okhttp-*.jar;lib:=true,\
 error_prone_annotations-*.jar;lib:=true,\
 netty-*.jar;lib:=true,\
 logging-interceptor-*.jar;lib:=true,\
-swagger-*.jar;lib:=true,\
+swagger-annotations-*.jar;lib:=true,\
 jsupla-*.jar;lib:=true,\
 javax*.jar;lib:=true,\
 jakarta.validation-api-*.jar;lib:=true,\
@@ -377,6 +382,7 @@ pl.grzeslowski.openhab.supla.actions
                     <parallel>classes</parallel>
                     <perCoreThreadCount>true</perCoreThreadCount>
                     <systemPropertyVariables>
+                        <supla.bundle.path>${project.build.directory}/${project.build.finalName}.jar</supla.bundle.path>
                         <junit.jupiter.execution.parallel.config.dynamic.factor>2</junit.jupiter.execution.parallel.config.dynamic.factor>
                         <junit.jupiter.execution.parallel.config.strategy>dynamic</junit.jupiter.execution.parallel.config.strategy>
                         <junit.jupiter.execution.parallel.enabled>true</junit.jupiter.execution.parallel.enabled>
@@ -466,10 +472,10 @@ pl.grzeslowski.openhab.supla.actions
                         </includes>
                         <sortPom>
                             <predefinedSortOrder>recommended_2008_06</predefinedSortOrder>
-                            <sortDependencies />
-                            <sortDependencyManagement />
-                            <sortDependencyExclusions />
-                            <sortPlugins />
+                            <sortDependencies/>
+                            <sortDependencyManagement/>
+                            <sortDependencyExclusions/>
+                            <sortPlugins/>
                             <sortProperties>true</sortProperties>
                             <sortExecutions>true</sortExecutions>
                             <nrOfIndentSpace>4</nrOfIndentSpace>
@@ -497,8 +503,8 @@ pl.grzeslowski.openhab.supla.actions
                                 <exclude>imgs/**</exclude>
                                 <exclude>.codex</exclude>
                             </excludes>
-                            <trimTrailingWhitespace />
-                            <endWithNewline />
+                            <trimTrailingWhitespace/>
+                            <endWithNewline/>
                             <indent>
                                 <tabs>true</tabs>
                                 <spacesPerTab>4</spacesPerTab>
@@ -519,9 +525,9 @@ pl.grzeslowski.openhab.supla.actions
                             <include>src/test/java/**/*.java</include>
                             <include>src/integration-test/java/**/*.java</include>
                         </includes>
-                        <importOrder />
-                        <removeUnusedImports />
-                        <formatAnnotations />
+                        <importOrder/>
+                        <removeUnusedImports/>
+                        <formatAnnotations/>
                         <palantirJavaFormat>
                             <version>2.83.0</version>
                             <style>PALANTIR</style>
