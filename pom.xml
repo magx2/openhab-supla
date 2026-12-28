@@ -4,7 +4,7 @@
 
     <groupId>pl.grzeslowski.openhab</groupId>
     <artifactId>supla</artifactId>
-    <version>5.0.1-SNAPSHOT</version>
+    <version>5.1.0-SNAPSHOT</version>
 
     <scm>
         <connection>scm:git:${project.scm.url}</connection>
@@ -26,6 +26,7 @@
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+        <netty.tcnative.version>2.0.86.Final</netty.tcnative.version>
 
         <openhab.version>5.1.0</openhab.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -36,7 +37,7 @@
         <dependency>
             <groupId>pl.grzeslowski.jSupla</groupId>
             <artifactId>server</artifactId>
-            <version>6.0.2</version>
+            <version>6.0.4</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -71,27 +72,17 @@
         <dependency>
             <groupId>io.netty</groupId>
             <artifactId>netty-tcnative</artifactId>
-            <version>2.0.61.Final</version>
+            <version>${netty.tcnative.version}</version>
         </dependency>
         <dependency>
             <groupId>io.netty</groupId>
             <artifactId>netty-tcnative-boringssl-static</artifactId>
-            <version>2.0.61.Final</version>
+            <version>${netty.tcnative.version}</version>
         </dependency>
         <dependency>
             <groupId>org.bouncycastle</groupId>
-            <artifactId>bcprov-jdk15on</artifactId>
-            <version>1.70</version>
-        </dependency>
-        <dependency>
-            <groupId>org.bouncycastle</groupId>
-            <artifactId>bcpkix-jdk15on</artifactId>
-            <version>1.70</version>
-        </dependency>
-        <dependency>
-            <groupId>org.bouncycastle</groupId>
-            <artifactId>bcutil-jdk15on</artifactId>
-            <version>1.70</version>
+            <artifactId>bcpkix-jdk18on</artifactId>
+            <version>1.87</version>
         </dependency>
         <!-- ❌ JSupla -->
         <!-- ✅ OPENHAB -->
@@ -163,7 +154,7 @@
         <dependency>
             <groupId>org.assertj</groupId>
             <artifactId>assertj-core</artifactId>
-            <version>3.27.6</version>
+            <version>3.27.7</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -357,9 +348,9 @@ server-*.jar;lib:=true,\
 jakarta.annotation*.jar;lib:=true,\
 threetenbp-*.jar;lib:=true,\
 gson-*.jar;lib:=true,\
-bcpkix-jdk15on-*.jar;lib:=true,\
-bcprov-jdk15on-*.jar;lib:=true,\
-bcutil-jdk15on-*.jar;lib:=true
+bcpkix-jdk18on-*.jar;lib:=true,\
+bcprov-jdk18on-*.jar;lib:=true,\
+bcutil-jdk18on-*.jar;lib:=true
 -exportcontents: \
 pl.grzeslowski.openhab.supla.actions
 -noimportjava: true
@@ -472,10 +463,10 @@ pl.grzeslowski.openhab.supla.actions
                         </includes>
                         <sortPom>
                             <predefinedSortOrder>recommended_2008_06</predefinedSortOrder>
-                            <sortDependencies />
-                            <sortDependencyManagement />
-                            <sortDependencyExclusions />
-                            <sortPlugins />
+                            <sortDependencies/>
+                            <sortDependencyManagement/>
+                            <sortDependencyExclusions/>
+                            <sortPlugins/>
                             <sortProperties>true</sortProperties>
                             <sortExecutions>true</sortExecutions>
                             <nrOfIndentSpace>4</nrOfIndentSpace>
@@ -503,8 +494,8 @@ pl.grzeslowski.openhab.supla.actions
                                 <exclude>imgs/**</exclude>
                                 <exclude>.codex</exclude>
                             </excludes>
-                            <trimTrailingWhitespace />
-                            <endWithNewline />
+                            <trimTrailingWhitespace/>
+                            <endWithNewline/>
                             <indent>
                                 <tabs>true</tabs>
                                 <spacesPerTab>4</spacesPerTab>
@@ -525,9 +516,9 @@ pl.grzeslowski.openhab.supla.actions
                             <include>src/test/java/**/*.java</include>
                             <include>src/integration-test/java/**/*.java</include>
                         </includes>
-                        <importOrder />
-                        <removeUnusedImports />
-                        <formatAnnotations />
+                        <importOrder/>
+                        <removeUnusedImports/>
+                        <formatAnnotations/>
                         <palantirJavaFormat>
                             <version>2.83.0</version>
                             <style>PALANTIR</style>

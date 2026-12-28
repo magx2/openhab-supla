@@ -13,6 +13,28 @@ import org.junit.jupiter.api.Test;
 @NonNullByDefault
 class BundlePackagingIT {
     @Test
+    void packagesBouncyCastleLibrariesForNativeServerTls() throws IOException {
+        try (var bundle = new JarFile(System.getProperty("supla.bundle.path"))) {
+            var bundleClassPath = Arrays.asList(bundle.getManifest()
+                    .getMainAttributes()
+                    .getValue("Bundle-ClassPath")
+                    .split(","));
+
+            var bouncyCastleLibraries = bundle.stream()
+                    .map(ZipEntry::getName)
+                    .filter(name -> name.matches("(?:.*/)?bc(?:pkix|prov|util)-[^/]+\\.jar"))
+                    .toList();
+
+            assertThat(bouncyCastleLibraries)
+                    .hasSize(3)
+                    .anyMatch(name -> name.matches("(?:.*/)?bcpkix-jdk18on-[^/]+\\.jar"))
+                    .anyMatch(name -> name.matches("(?:.*/)?bcprov-jdk18on-[^/]+\\.jar"))
+                    .anyMatch(name -> name.matches("(?:.*/)?bcutil-jdk18on-[^/]+\\.jar"));
+            assertThat(bundleClassPath.stream().map(String::strip)).containsAll(bouncyCastleLibraries);
+        }
+    }
+
+    @Test
     void packagesSwaggerAnnotationsWithoutSwaggerServerLibrariesOrLegacyJaxRsImports() throws IOException {
         try (var bundle = new JarFile(System.getProperty("supla.bundle.path"))) {
             var manifest = bundle.getManifest().getMainAttributes();

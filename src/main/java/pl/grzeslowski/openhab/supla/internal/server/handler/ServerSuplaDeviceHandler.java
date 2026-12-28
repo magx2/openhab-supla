@@ -65,8 +65,8 @@ import pl.grzeslowski.jsupla.protocol.api.ChannelType;
 import pl.grzeslowski.jsupla.protocol.api.SuplaProducts;
 import pl.grzeslowski.jsupla.protocol.api.channeltype.value.ActionTrigger.Capabilities;
 import pl.grzeslowski.jsupla.protocol.api.decoders.FirmwareCheckResultDecoder;
-import pl.grzeslowski.jsupla.protocol.api.encoders.ChannelConfigActionTriggerEncoder;
-import pl.grzeslowski.jsupla.protocol.api.structs.ChannelConfigActionTrigger;
+import pl.grzeslowski.jsupla.protocol.api.encoders.ChannelConfigActionTriggerV29Encoder;
+import pl.grzeslowski.jsupla.protocol.api.structs.ChannelConfigActionTriggerV29;
 import pl.grzeslowski.jsupla.protocol.api.structs.FirmwareCheckResult;
 import pl.grzeslowski.jsupla.protocol.api.structs.SuplaTimeval;
 import pl.grzeslowski.jsupla.protocol.api.structs.dcs.LocalTimeRequest;
@@ -1144,9 +1144,9 @@ public abstract class ServerSuplaDeviceHandler extends SuplaDeviceHandler
             return;
         }
         var actionChannel = actionChannels.get(channelNumber);
-        var configProto = new ChannelConfigActionTrigger(
-                Capabilities.toMask(actionChannel.actionTrigger.capabilities()), 0, (short) 0, null, new short[3]);
-        var config = ChannelConfigActionTriggerEncoder.INSTANCE.encode(configProto);
+        var configProto = new ChannelConfigActionTriggerV29(
+                Capabilities.toMask(actionChannel.actionTrigger.capabilities()), 0, (short) 0, 0, new short[3]);
+        var config = ChannelConfigActionTriggerV29Encoder.INSTANCE.encode(configProto);
         var channelConfig = new ChannelConfig(
                 (short) channelNumber,
                 actionChannel.channelFunction.getValue(),

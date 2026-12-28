@@ -13,10 +13,10 @@ import java.io.IOException;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import pl.grzeslowski.jsupla.protocol.api.StatusLed;
-import pl.grzeslowski.jsupla.protocol.api.encoders.InputActivationEncoder;
-import pl.grzeslowski.jsupla.protocol.api.encoders.ThermalProtectionEncoder;
-import pl.grzeslowski.jsupla.protocol.api.structs.InputActivation;
-import pl.grzeslowski.jsupla.protocol.api.structs.ThermalProtection;
+import pl.grzeslowski.jsupla.protocol.api.encoders.DeviceConfigInputActivationEncoder;
+import pl.grzeslowski.jsupla.protocol.api.encoders.DeviceConfigThermalProtectionEncoder;
+import pl.grzeslowski.jsupla.protocol.api.structs.DeviceConfigInputActivation;
+import pl.grzeslowski.jsupla.protocol.api.structs.DeviceConfigThermalProtection;
 
 class DeviceConfigUtilTest {
     @Test
@@ -39,12 +39,12 @@ class DeviceConfigUtilTest {
 
     @Test
     void shouldDecodeNewDeviceConfigFieldsInSequence() throws IOException {
-        var thermalProtection =
-                new ThermalProtection((short) 70, (short) 40, (short) 90, (short) 1, (short) 0, new short[8]);
-        var inputActivation = new InputActivation((short) 3, (short) 2, new short[6]);
+        var thermalProtection = new DeviceConfigThermalProtection(
+                (short) 70, (short) 40, (short) 90, (short) 1, (short) 0, new short[8]);
+        var inputActivation = new DeviceConfigInputActivation((short) 3, (short) 2, new short[6]);
         var output = new ByteArrayOutputStream();
-        output.write(ThermalProtectionEncoder.INSTANCE.encode(thermalProtection));
-        output.write(InputActivationEncoder.INSTANCE.encode(inputActivation));
+        output.write(DeviceConfigThermalProtectionEncoder.INSTANCE.encode(thermalProtection));
+        output.write(DeviceConfigInputActivationEncoder.INSTANCE.encode(inputActivation));
 
         var fields = SUPLA_DEVICE_CONFIG_FIELD_THERMAL_PROTECTION.getValue()
                 | SUPLA_DEVICE_CONFIG_FIELD_INPUT_ACTIVATION.getValue();
