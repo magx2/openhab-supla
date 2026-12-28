@@ -287,7 +287,7 @@ public class DeviceConfigUtil {
                 yield new DecodeResult(values, decode.protoSize());
             }
             case SUPLA_DEVICE_CONFIG_FIELD_THERMAL_PROTECTION -> {
-                var decode = ThermalProtectionDecoder.INSTANCE.decode(config, offset);
+                var decode = DeviceConfigThermalProtectionDecoder.INSTANCE.decode(config, offset);
                 var values = Map.of(
                         field.name() + "_THRESHOLD", String.valueOf(decode.threshold()),
                         field.name() + "_MIN_THRESHOLD", String.valueOf(decode.minThreshold()),
@@ -297,7 +297,7 @@ public class DeviceConfigUtil {
                 yield new DecodeResult(values, decode.protoSize());
             }
             case SUPLA_DEVICE_CONFIG_FIELD_INPUT_ACTIVATION -> {
-                var decode = InputActivationDecoder.INSTANCE.decode(config, offset);
+                var decode = DeviceConfigInputActivationDecoder.INSTANCE.decode(config, offset);
                 var values = Map.of(
                         field.name() + "_AVAILABLE_MODES", String.valueOf(decode.availableModes()),
                         field.name() + "_MODE", String.valueOf(decode.mode()));
